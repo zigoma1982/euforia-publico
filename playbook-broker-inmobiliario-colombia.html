@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatización de leads para brokers inmobiliarios en Colombia — Playbook | EuforIA</title>
+<meta name="description" content="Los 5 cuellos de botella reales en la gestión de leads de un broker inmobiliario en Colombia, las preguntas que los revelan, y cuánto cuesta hoy resolverlo sin automatización.">
+<link rel="canonical" href="https://zigoma1982.github.io/euforia-publico/playbook-broker-inmobiliario-colombia.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Automatización de leads para brokers inmobiliarios en Colombia — Playbook operativo">
+<meta property="og:description" content="Los 5 cuellos de botella reales en la gestión de leads de un broker inmobiliario en Colombia, las preguntas que los revelan, y cuánto cuesta hoy resolverlo sin automatización.">
+<meta property="og:url" content="https://zigoma1982.github.io/euforia-publico/playbook-broker-inmobiliario-colombia.html">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuáles son los cuellos de botella más comunes en la gestión de leads de un broker inmobiliario en Colombia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cinco cuellos de botella se repiten en la operación de brokers y agentes independientes: (1) gestión de leads solo por WhatsApp sin ningún registro formal, (2) seguimiento reactivo en vez de proactivo — el broker responde cuando el lead escribe, no reengancha a los que se enfrían, (3) calificación tardía — se agenda visita antes de confirmar presupuesto, zona y timing reales, desperdiciando tiempo, (4) envío manual repetitivo de fichas y documentos, que puede consumir 30-50% del tiempo administrativo del broker, y (5) pipeline invisible — sin visibilidad de cuántos leads activos hay ni en qué etapa del proceso están."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué preguntas revelan los cuellos de botella reales en la operación de un broker inmobiliario?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un diagnóstico operativo serio avanza por 5 niveles: contexto (cuántos leads recibe al mes, quién gestiona la comunicación), el proceso real (qué pasa exactamente desde que un lead escribe hasta que cierra o se pierde), síntomas (cuántos leads se pierden sin seguimiento, cuánto tarda en responder en horas pico), causa percibida (casi siempre 'no doy abasto', rara vez se nombra la causa raíz real) y datos (qué se mide hoy — casi siempre nada estructurado, todo vive en la memoria del broker o en WhatsApp sin registro)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuesta hoy en Colombia resolver esto sin automatización?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un asistente humano 24/7 en Colombia cuesta desde ~$2.000.000 COP/mes base (salario mínimo + auxilio de transporte 2026), y con carga prestacional sube a ~$3.000.000 COP/mes — y aun así no responde de madrugada. Los CRMs inmobiliarios sin IA disponibles en Colombia (Wasi, Inmovilla, Tokko) cuestan entre $120.000 y $400.000 COP/mes, pero no resuelven el problema de calificación ni de respuesta inmediata. Un chatbot de IA a medida en Colombia parte de unos 5.000 USD de implementación, sin retainer de mantenimiento incluido."
+      }
+    }
+  ]
+}
+</script>
+<style>
+/* BASE:START */
+/* ═══════════════════════════════════════════════════════════════════════
+   EUFORIA BASE CSS — Tokens de identidad compartidos entre todos los módulos
+   Para actualizar: editar este archivo y correr
+       python execution/sync_base_styles.py
+   NO editar el bloque BASE:START/BASE:END dentro de los HTML directamente.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── VARIABLES DE DISEÑO — tokens canónicos, no modificar ── */
+:root {
+  --bg:        #09100f;
+  --surface:   #0f1a18;
+  --surface2:  #162220;
+  --border:    #1e3330;
+  --teal:      #2dd4aa;
+  --teal-dim:  #1a8a6e;
+  --teal-glow: rgba(45,212,170,0.12);
+  --gold:      #e8c84a;
+  --gold-dim:  rgba(232,200,74,0.15);
+  --text:      #e8f0ef;
+  --text-muted:#7a9e9a;
+  --text-dim:  #4a6662;
+  --danger:    #e05c5c;
+  --radius:    4px;
+}
+
+/* ── LOGO — idéntico en todos los módulos ── */
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--teal), #1a7a60);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--bg);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.logo-text span {
+  color: var(--teal);
+}
+/* BASE:END */
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-top: 61px;
+  }
+
+  /* HEADER STICKY */
+  .app-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 61px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-module {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(45,212,170,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,212,170,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 24px 80px;
+  }
+
+  .header-rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 620px;
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    margin-bottom: 40px;
+    padding: 16px 20px;
+    border-left: 2px solid var(--teal-dim);
+    background: var(--teal-glow);
+  }
+
+  .disclaimer p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .disclaimer strong {
+    color: var(--teal);
+    font-weight: 500;
+  }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 28px;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-divider span {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  /* PREGUNTA / RESPUESTA — bloque GEO */
+  .qa-block { margin-bottom: 8px; }
+
+  .qa-block h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .qa-block p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 14px;
+  }
+
+  .qa-block ol,
+  .qa-block ul {
+    padding-left: 20px;
+    margin-bottom: 14px;
+  }
+
+  .qa-block li {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+
+  .qa-block li strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .indicador-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 18px 0;
+  }
+
+  @media (max-width: 560px) {
+    .indicador-box { grid-template-columns: 1fr; }
+  }
+
+  .indicador-box > div {
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .indicador-evitar {
+    background: rgba(224,92,92,0.08);
+    border: 1px solid rgba(224,92,92,0.25);
+    color: var(--text-muted);
+  }
+
+  .indicador-real {
+    background: var(--teal-glow);
+    border: 1px solid var(--teal-dim);
+    color: var(--text-muted);
+  }
+
+  .indicador-box strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+
+  .indicador-evitar strong { color: var(--danger); }
+  .indicador-real strong { color: var(--teal); }
+
+  /* CTA FOOTER */
+  .cta-footer {
+    margin-top: 48px;
+    padding: 24px;
+    background: var(--surface2);
+    border: 1px solid var(--teal-dim);
+    border-radius: var(--radius);
+  }
+
+  .cta-footer h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .cta-footer p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    transition: background 0.2s;
+  }
+
+  .cta-btn:hover { background: var(--teal-dim); }
+
+  .page-footer {
+    margin-top: 40px;
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="logo-row">
+    <div class="logo-mark">E</div>
+    <div class="logo-text">Eufor<span>IA</span></div>
+  </div>
+  <span class="header-module">Playbook · Broker Inmobiliario</span>
+</header>
+
+<div class="container">
+
+  <div class="header-rule"></div>
+
+  <h1>Automatización de leads para brokers inmobiliarios en Colombia: los cuellos de botella reales y cómo diagnosticarlos</h1>
+  <p class="subtitle">Lo que separa a un broker que convierte más leads de uno que no, casi nunca es más contactos — es qué tan rápido y bien calificado responde a los que ya tiene. Esta guía resume los patrones operativos más comunes del sector, sin nombres de clientes ni cifras confidenciales.</p>
+
+  <div class="disclaimer">
+    <p><strong>Nota metodológica:</strong> este contenido resume patrones observados en producción real por EuforIA, aplicando la metodología de Diagnóstico Operativo Express (5 niveles de análisis: contexto, proceso, síntomas, causa percibida y datos). No sustituye un diagnóstico particular de tu operación.</p>
+  </div>
+
+  <div class="qa-block">
+    <h2>¿Cuáles son los cuellos de botella más comunes en la gestión de leads de un broker inmobiliario en Colombia?</h2>
+    <p>Cinco patrones se repiten con independencia del tamaño del broker o la zona donde opera:</p>
+    <ol>
+      <li><strong>Gestión de leads solo por WhatsApp, sin ningún registro formal.</strong> Todo vive en chats sueltos, nada estructurado en un sistema aparte.</li>
+      <li><strong>Seguimiento reactivo, no proactivo.</strong> El broker responde cuando el lead escribe, pero no reengancha a los que se enfrían después del primer contacto.</li>
+      <li><strong>Calificación tardía.</strong> Se agenda una visita antes de confirmar presupuesto, zona y timing reales — tiempo perdido en visitas que nunca iban a cerrar.</li>
+      <li><strong>Envío manual repetitivo de fichas y documentos.</strong> Puede consumir entre el 30% y el 50% del tiempo administrativo del broker.</li>
+      <li><strong>Pipeline invisible.</strong> Sin visibilidad de cuántos leads activos hay ni en qué etapa del proceso están cada uno.</li>
+    </ol>
+    <div class="indicador-box">
+      <div class="indicador-evitar"><strong>Indicador vanidoso a evitar</strong>Número total de contactos recibidos.</div>
+      <div class="indicador-real"><strong>Indicador accionable real</strong>Tasa de conversión por etapa (contacto → calificado → visita → oferta → cierre), desagregada por fuente del lead.</div>
+    </div>
+  </div>
+
+  <div class="section-divider"><span>Diagnóstico</span></div>
+
+  <div class="qa-block">
+    <h2>¿Qué preguntas revelan los cuellos de botella reales en la operación de un broker inmobiliario?</h2>
+    <p>Un diagnóstico operativo serio avanza por 5 niveles, cada uno más profundo que el anterior:</p>
+    <ol>
+      <li><strong>Contexto.</strong> ¿Cuántos leads recibe al mes? ¿Cuántas personas gestionan la comunicación? ¿Trabaja solo o con equipo/socios?</li>
+      <li><strong>El proceso real.</strong> ¿Qué pasa exactamente desde que un lead escribe hasta que cierra o se pierde? ¿Quién responde primero?</li>
+      <li><strong>Síntomas.</strong> ¿Cuántos leads se "pierden" sin seguimiento? ¿Cuánto tarda en responder en horas pico frente a la madrugada?</li>
+      <li><strong>Causa percibida.</strong> Casi siempre es "no doy abasto" o "se me olvida hacer seguimiento" — rara vez se nombra la causa raíz real (falta de calificación temprana, no falta de tiempo).</li>
+      <li><strong>Datos.</strong> ¿Qué se mide hoy? Casi siempre nada estructurado — todo vive en la memoria del broker o en WhatsApp sin registro.</li>
+    </ol>
+  </div>
+
+  <div class="section-divider"><span>Costo de no resolverlo</span></div>
+
+  <div class="qa-block">
+    <h2>¿Cuánto cuesta hoy en Colombia resolver esto sin automatización?</h2>
+    <p>Las alternativas disponibles en el mercado colombiano tienen un techo claro:</p>
+    <ul>
+      <li><strong>Asistente humano 24/7:</strong> desde ~$2.000.000 COP/mes base (salario mínimo + auxilio de transporte 2026); con carga prestacional sube a ~$3.000.000 COP/mes — y aun así no responde de madrugada.</li>
+      <li><strong>CRMs inmobiliarios sin IA en Colombia</strong> (Wasi, Inmovilla, Tokko): $120.000-$400.000 COP/mes — no resuelven la calificación ni la respuesta inmediata, solo organizan lo que ya se capturó.</li>
+      <li><strong>Chatbot de IA a medida en Colombia:</strong> desde unos 5.000 USD de implementación, generalmente sin retainer de mantenimiento incluido.</li>
+    </ul>
+    <p>Ninguna de las tres resuelve los 5 cuellos de botella completos a la vez: o falta la calificación temprana, o falta el registro estructurado, o falta la disponibilidad 24/7.</p>
+  </div>
+
+  <div class="cta-footer">
+    <h3>¿Reconoces estos patrones en tu operación?</h3>
+    <p>El primer paso no es automatizar — es cuantificar cuáles de estos cuellos de botella tienen mayor impacto real en tu negocio. Eso es exactamente lo que hace el Diagnóstico Operativo Express de EuforIA.</p>
+    <a class="cta-btn" href="https://instagram.com/euforia.leads" target="_blank" rel="noopener">Escríbenos en Instagram →</a>
+  </div>
+
+  <p class="page-footer">EuforIA — Automatización de procesos con IA para pymes latinoamericanas. Este documento es contenido educativo de sector, no una propuesta comercial ni una cotización.</p>
+
+</div>
+</body>
+</html>
