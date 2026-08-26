@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EuforIA — Automatización de procesos con IA para pymes</title>
+<meta name="description" content="EuforIA construye automatizaciones de inteligencia artificial para sectores específicos de pymes latinoamericanas — brokers inmobiliarios, aseguradoras, reclutadoras, e-commerce y agencias de marketing.">
+<link rel="canonical" href="https://euforia-ia.github.io/euforia-publico/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EuforIA — Automatización de procesos con IA para pymes">
+<meta property="og:description" content="EuforIA construye automatizaciones de inteligencia artificial para sectores específicos de pymes latinoamericanas — brokers inmobiliarios, aseguradoras, reclutadoras, e-commerce y agencias de marketing.">
+<meta property="og:url" content="https://euforia-ia.github.io/euforia-publico/">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "EuforIA",
+  "alternateName": "Oscar Javier Estupiñán Busa",
+  "description": "Automatización de procesos con inteligencia artificial para pymes latinoamericanas, con diagnóstico operativo previo a cualquier implementación.",
+  "url": "https://euforia-ia.github.io/euforia-publico/",
+  "founder": {
+    "@type": "Person",
+    "name": "Oscar Javier Estupiñán Busa"
+  },
+  "areaServed": "Colombia",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bogotá",
+    "addressCountry": "CO"
+  }
+}
+</script>
+<style>
+/* BASE:START */
+/* ═══════════════════════════════════════════════════════════════════════
+   EUFORIA BASE CSS — Tokens de identidad compartidos entre todos los módulos
+   Para actualizar: editar este archivo y correr
+       python execution/sync_base_styles.py
+   NO editar el bloque BASE:START/BASE:END dentro de los HTML directamente.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── VARIABLES DE DISEÑO — tokens canónicos, no modificar ── */
+:root {
+  --bg:        #09100f;
+  --surface:   #0f1a18;
+  --surface2:  #162220;
+  --border:    #1e3330;
+  --teal:      #2dd4aa;
+  --teal-dim:  #1a8a6e;
+  --teal-glow: rgba(45,212,170,0.12);
+  --gold:      #e8c84a;
+  --gold-dim:  rgba(232,200,74,0.15);
+  --text:      #e8f0ef;
+  --text-muted:#7a9e9a;
+  --text-dim:  #4a6662;
+  --danger:    #e05c5c;
+  --radius:    4px;
+}
+
+/* ── LOGO — idéntico en todos los módulos ── */
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--teal), #1a7a60);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--bg);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.logo-text span {
+  color: var(--teal);
+}
+/* BASE:END */
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-top: 61px;
+  }
+
+  /* HEADER STICKY */
+  .app-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 61px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-module {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(45,212,170,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,212,170,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 24px 80px;
+  }
+
+  .header-rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 620px;
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 28px;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-divider span {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  /* BLOQUE DE CONTENIDO */
+  .qa-block { margin-bottom: 8px; }
+
+  .qa-block h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .qa-block p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 14px;
+  }
+
+  .qa-block ul {
+    padding-left: 20px;
+    margin-bottom: 14px;
+  }
+
+  .qa-block li {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+
+  .qa-block li strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* FICHA LEGAL */
+  .legal-box {
+    margin: 18px 0;
+    padding: 20px 24px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: var(--radius);
+  }
+
+  .legal-box dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 20px;
+  }
+
+  .legal-box dt {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  .legal-box dd {
+    font-size: 13.5px;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  /* CTA FOOTER */
+  .cta-footer {
+    margin-top: 48px;
+    padding: 24px;
+    background: var(--surface2);
+    border: 1px solid var(--teal-dim);
+    border-radius: var(--radius);
+  }
+
+  .cta-footer h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .cta-footer p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    transition: background 0.2s;
+  }
+
+  .cta-btn:hover { background: var(--teal-dim); }
+
+  .cta-btn-outline {
+    display: inline-block;
+    background: transparent;
+    color: var(--teal);
+    border: 1px solid var(--teal-dim);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 9px 20px;
+    border-radius: var(--radius);
+    transition: background 0.2s;
+  }
+
+  .cta-btn-outline:hover { background: var(--teal-glow); }
+
+  .page-footer {
+    margin-top: 40px;
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="logo-row">
+    <div class="logo-mark">E</div>
+    <div class="logo-text">Eufor<span>IA</span></div>
+  </div>
+  <span class="header-module">Sobre nosotros</span>
+</header>
+
+<div class="container">
+
+  <div class="header-rule"></div>
+
+  <h1>Automatización de procesos con inteligencia artificial para pymes latinoamericanas</h1>
+  <p class="subtitle">EuforIA diseña e implementa automatizaciones de IA a medida del sector de cada cliente, empezando siempre por un diagnóstico operativo antes de construir nada.</p>
+
+  <div class="qa-block">
+    <h2>Quiénes somos</h2>
+    <p>EuforIA es dirigida por <strong>Oscar Javier Estupiñán Busa</strong>, consultor con trayectoria en diseño y gestión operativa hasta nivel de Dirección General, especializado en KPIs, procesos y automatización con inteligencia artificial aplicada. Opera desde Bogotá, Colombia, como persona natural con actividad comercial registrada ante la Cámara de Comercio de Bogotá.</p>
+  </div>
+
+  <div class="section-divider"><span>Qué hacemos</span></div>
+
+  <div class="qa-block">
+    <h2>Automatizaciones sectoriales replicables (INERCIA)</h2>
+    <p>EuforIA construye agentes de IA que atienden, califican y dan seguimiento a leads y clientes por WhatsApp, Instagram y otros canales, adaptados al lenguaje y los procesos reales de cada sector — no plantillas genéricas.</p>
+    <ul>
+      <li><strong>Brokers inmobiliarios</strong> — calificación y seguimiento de leads de arriendo y venta.</li>
+      <li><strong>Aseguradoras y reclutadoras</strong> — atención inicial y precalificación automatizada.</li>
+      <li><strong>Veterinarias</strong> — agendamiento, recordatorios y atención de clientes y pacientes.</li>
+      <li><strong>Firmas de abogados</strong> — atención inicial y gestión documental.</li>
+      <li><strong>E-commerce pyme y agencias de marketing</strong> — atención al cliente y gestión de contenido.</li>
+    </ul>
+  </div>
+
+  <div class="section-divider"><span>Cómo trabajamos</span></div>
+
+  <div class="qa-block">
+    <h2>Diagnóstico antes que automatización</h2>
+    <p>Toda implementación arranca con un Diagnóstico Operativo Express: se identifican los cuellos de botella reales del negocio antes de construir cualquier automatización, para asegurar que el agente resuelve el problema correcto desde el primer día.</p>
+  </div>
+
+  <div class="section-divider"><span>Datos del negocio</span></div>
+
+  <div class="legal-box">
+    <dl>
+      <dt>Razón social</dt><dd>EuforIA</dd>
+      <dt>Titular</dt><dd>Oscar Javier Estupiñán Busa</dd>
+      <dt>NIT</dt><dd>80.156.120-7</dd>
+      <dt>Domicilio</dt><dd>Bogotá D.C., Colombia</dd>
+      <dt>Correo</dt><dd>oscar.estupinan.busa@gmail.com</dd>
+      <dt>Teléfono</dt><dd>+57 311 518 4611</dd>
+    </dl>
+  </div>
+
+  <div class="cta-footer">
+    <h3>¿Quieres conocer más?</h3>
+    <p>Escríbenos por Instagram o LinkedIn para conocer cómo EuforIA puede automatizar la gestión de leads y clientes de tu negocio.</p>
+    <div class="cta-row">
+      <a class="cta-btn" href="https://www.instagram.com/euforia.io/" target="_blank" rel="noopener">Instagram →</a>
+      <a class="cta-btn-outline" href="https://www.linkedin.com/company/119374076/" target="_blank" rel="noopener">LinkedIn →</a>
+    </div>
+  </div>
+
+  <p class="page-footer">EuforIA — Automatización de procesos con IA para pymes latinoamericanas. Bogotá, Colombia.</p>
+
+</div>
+</body>
+</html>
